@@ -633,11 +633,17 @@
                     if(motBypBtn) {
                         motBypBtn.innerText = d.motorBypass ? "🔴 MOTOR PROTECTION DISABLED (Bypass Active)" : "🟢 MOTOR PROTECTION ENABLED (Active)";
                         motBypBtn.style.background = d.motorBypass ? "linear-gradient(145deg, #ff1744, #b2102f)" : "linear-gradient(145deg, #00e676, #00a152)";
-                    }
+                    }   
+                    // ૫. અંડરલોડ / ડ્રાય રન બાયપાસ બટન લાઈવ કલર અને ટેક્સ્ટ (સુધારેલ)
                     var underloadBypBtn = document.getElementById("btn_underload_byp");
                     if(underloadBypBtn) {
-                        underloadBypBtn.innerText = d.underloadBypass ? "🔴 Underload Bypass: ENABLED (Relay Won't Trip)" : "🟢 Underload Protection: ACTIVE (Auto Trip ON)";
-                        underloadBypBtn.style.background = d.underloadBypass ? "linear-gradient(145deg, #ff1744, #b2102f)" : "linear-gradient(145deg, #00e676, #00a152)";
+                        if (d.underloadBypass) {
+                            underloadBypBtn.innerText = "🔴 Underload Bypass: ENABLED (Relay Won't Trip)";
+                            underloadBypBtn.style.background = "linear-gradient(145deg, #ff1744, #b2102f)";
+                        } else {
+                            underloadBypBtn.innerText = "🟢 Underload Protection: ACTIVE (Auto Trip ON)";
+                            underloadBypBtn.style.background = "linear-gradient(145deg, #00e676, #00a152)";
+                        }
                     }
                     // Diagnostics Text
                     setVal("st_phase", d.phaseStatus);
