@@ -650,14 +650,14 @@
                     setVal("st_neutral", d.neutralStatus);
                     setVal("st_earthing", d.earthingStatus);
                     setVal("st_voltage", d.voltageStatus);
-                    setVal("st_current", d.currentStatus);
+                    setVal("st_current", d.currentStatus);  
+                    var isJam = (d.protectionStatus && (d.protectionStatus.indexOf("Motor Jam (0 RPM)") >= 0 || d.protectionStatus.indexOf("MOTOR JAM") >= 0));
+                    setVal("st_motor_jam", isJam ? "🔴 MOTOR JAM / SHORT FAULT" : "🟢 NORMAL OK");
                     setVal("st_line5", d.line5Status);
                     setVal("st_rccb", d.rccbStatus);
                     setVal("st_mhealth", liveH.toFixed(1) + " %");
 
                     // Dedicated Motor Safety Fields
-                    var isJam = (d.protectionStatus && (d.protectionStatus.indexOf("Motor Short") >= 0 || d.protectionStatus.indexOf("Motor Jam") >= 0 || d.protectionStatus.indexOf("MOTOR JAM") >= 0 || d.protectionStatus.indexOf("0 RPM") >= 0 || (d.currentStatus && d.currentStatus.indexOf("MOTOR") >= 0)));
-                    setVal("st_motor_jam", isJam ? "🔴 MOTOR JAM / SHORT FAULT" : "🟢 NORMAL OK");
                     setVal("st_cap_health", d.capacitorStatus || "🟢 NORMAL OK");
                     var isSpark = (d.protectionStatus && d.protectionStatus.indexOf("Arcing") >= 0);
                     setVal("st_sparking", isSpark ? "🔴 DANGER (SPARKING DETECTED)" : "🟢 NORMAL OK");
