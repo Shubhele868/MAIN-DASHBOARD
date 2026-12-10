@@ -234,8 +234,12 @@
             <div class="card" id="card-timer">
                 <h3 data-i18n="timer_title">TIMER-AL5M-501</h3>
                 <a href="timer.html" class="btn" data-i18n="timer_btn">Open Timer</a>
-            </div>
+            </div> 
 
+          <div class="card" id="card-water">
+            <h3 data-i18n="water_title">Water Level Controller</h3>
+            <button onclick="openWaterModal()" class="btn" data-i18n="water_btn">Open Water Level</button>
+        </div>
             <div class="card">
                 <h3 style="color: var(--accent-color);" data-i18n="sys_title">System Settings</h3>
                 <button onclick="openModal()" class="btn" style="background: linear-gradient(135deg, var(--accent-color), var(--card-bg-1));" data-i18n="btn_theme">Change Theme</button>
@@ -280,7 +284,11 @@
                  <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-main);">
                     <input type="checkbox" id="chk-card-timer" onchange="toggleCard('card-timer', this.checked)" style="width: 20px; height: 20px; cursor: pointer;">
                     <span data-i18n="timer_title">TIMER-AL5M-501</span>
-                </label>
+                </label> 
+                <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-main);">
+                <input type="checkbox" id="chk-card-water" onchange="toggleCard('card-water', this.checked)" style="width: 20px; height: 20px; cursor: pointer;">
+                <span data-i18n="water_title">Water Level Controller</span>
+            </label>
             </div>
 
             <button onclick="closeVisModal()" class="btn close-modal" data-i18n="vis_close">SAVE & CLOSE (સાચવો અને બંધ કરો)</button>
@@ -347,14 +355,37 @@
             <button onclick="closeModal()" class="btn close-modal">બંધ કરો (Close)</button>
         </div>
     </div>
+  <!-- AquaWeb Water Level Model Popup Modal -->
+    <div class="modal-overlay" id="waterModal">
+        <div class="modal-content">
+            <div class="modal-header" data-i18n="w_modal_head">💧 Water Level Controller</div>
+            <div class="modal-sub" data-i18n="w_modal_sub">કંટ્રોલર મોડેલ પસંદ કરો</div>
+            
+            <div style="background: var(--bg-color); border: 2px solid var(--border-color); border-radius: 18px; padding: 22px 15px; margin: 20px 0; box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);">
+                <div style="font-size: 1.45em; font-weight: 900; color: var(--accent-color); margin-bottom: 6px;">AquaWeb</div>
+                <div style="font-size: 1.1em; font-weight: bold; color: var(--text-main); margin-bottom: 18px;" data-i18n="w_model_name">Model: AW-SMART-XV2</div>
+                <a href="https://ashvinsakariya828-arch.github.io/AquaWeb-Smart-Water-Level/" target="_blank" class="btn" style="margin: 0 auto; display: block; max-width: 240px;" data-i18n="w_open_btn">Open Water Level</a>
+            </div>
 
+            <button onclick="closeWaterModal()" class="btn close-modal" data-i18n="theme_close">બંધ કરો (Close)</button>
+        </div>
+    </div>
     <script> 
         
         function openModal() {
             document.getElementById('themeModal').classList.add('active');
-        }
+        }  
+        
         function closeModal() {
             document.getElementById('themeModal').classList.remove('active');
+        }
+
+        // Water Level Modal Functions
+        function openWaterModal() {
+            document.getElementById('waterModal').classList.add('active');
+        }
+        function closeWaterModal() {
+            document.getElementById('waterModal').classList.remove('active');
         }
 
         // ૩ ભાષા માટેનું શબ્દભંડોળ (Translations Dictionary)
@@ -370,8 +401,14 @@
                 gen_btn: "Open Genset",
                 mot_title: "3 Phase Motor",
                 mot_btn: "Open Motor",
-                 timer_title: "TIMER-AL5M-501",
+                timer_title: "TIMER-AL5M-501",
                 timer_btn: "Open Timer",
+                water_title: "Water Level Controller",
+                water_btn: "Open Water Level",
+                w_modal_head: "💧 Water Level Controller",
+                w_modal_sub: "Select Controller Model",
+                w_model_name: "Model: AW-SMART-XV2",
+                w_open_btn: "Open Water Level",
                 sys_title: "System Settings",
                 btn_theme: "Change Theme",
                 btn_manage: "Manage Cards (Hide / Show)",
@@ -394,8 +431,14 @@
                 gen_btn: "જનરેટર ખોલો",
                 mot_title: "૩ ફેઝ મોટર",
                 mot_btn: "મોટર ખોલો",
-                  timer_title: "TIMER-AL5M-501",
+                timer_title: "TIMER-AL5M-501",
                 timer_btn: "ટાઈમર ખોલો",
+                water_title: "વોટર લેવલ કંટ્રોલર",
+                water_btn: "વોટર લેવલ ખોલો",
+                w_modal_head: "💧 વોટર લેવલ કંટ્રોલર",
+                w_modal_sub: "કંટ્રોલર મોડેલ પસંદ કરો",
+                w_model_name: "મોડેલ: AW-SMART-XV2",
+                w_open_btn: "વોટર લેવલ ખોલો",
                 sys_title: "સિસ્ટમ સેટિંગ્સ",
                 btn_theme: "થીમ બદલો",
                 btn_manage: "કાર્ડ મેનેજ કરો (હાઇડ / શૉ)",
@@ -418,8 +461,14 @@
                 gen_btn: "जनरेटर खोलें",
                 mot_title: "3 फेज मोटर",
                 mot_btn: "मोटर खोलें",
-                 timer_title: "TIMER-AL5M-501",
+                timer_title: "TIMER-AL5M-501",
                 timer_btn: "टाइमर खोलें",
+                water_title: "वाटर लेवल कंट्रोलर",
+                water_btn: "वाटर लेवल खोलें",
+                w_modal_head: "💧 वाटर लेवल कंट्रोलर",
+                w_modal_sub: "कंट्रोलर मॉडल चुनें",
+                w_model_name: "मॉडल: AW-SMART-XV2",
+                w_open_btn: "वाटर लेवल खोलें",
                 sys_title: "सिस्टम सेटिंग्स",
                 btn_theme: "थीम बदलें",
                 btn_manage: "कार्ड प्रबंधित करें (छुपाएं / दिखाएं)",
@@ -475,7 +524,7 @@
 
         function loadCardVisibility() {
             let saved = JSON.parse(localStorage.getItem('shubh_card_visibility') || '{}');
-            const cardIds = ['card-ac', 'card-safety', 'card-genset', 'card-motor', 'card-timer'];
+            const cardIds = ['card-ac', 'card-safety', 'card-genset', 'card-motor', 'card-timer', 'card-water'];
             cardIds.forEach(function(id) {
                 const isVisible = saved[id] !== false;
                 const el = document.getElementById(id);
@@ -539,7 +588,8 @@
             closeModal();
         }
 
-        window.onload = function() {
+        // ૧. થીમ તરત જ લોડ થશે (ઝબકારો/Flicker નહીં થાય)
+        (function loadSavedTheme() {
             let savedTheme = localStorage.getItem('shubh_theme_data');
             if(savedTheme) {
                 let t = JSON.parse(savedTheme);
@@ -555,7 +605,14 @@
                 root.style.setProperty('--shadow-dark', t.sd);
                 root.style.setProperty('--shadow-light', t.sl);
             }
-        };
+        })();
+
+        // ૨. મોડલની બહાર કાળી જગ્યા પર ક્લિક કરવાથી મોડલ બંધ થશે
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        });
     </script>
 
 </body>
