@@ -1,0 +1,1910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShaktiPrime® Water Controller</title>
+    <style>
+     /* Shubh Electronic Image મુજબનું સેમ-ટુ-સેમ બોક્સ Styling */
+        .shubh-brand-box {
+            background: #071322;
+            border: 2px solid #1e293b;
+            border-radius: 16px;
+            padding: 22px 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+        .shubh-logo-container {
+            display: inline-block;
+            text-align: center;
+        }
+        .shubh-main-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .shubh-lightning {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.9));
+        }
+        .shubh-sub-text {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #38bdf8;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+        .shubh-support-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #38bdf8;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px dashed #38bdf8;
+        }
+        .shubh-phone-number {
+            color: #facc15; /* ઇમેજ મુજબનો પીળો કલર ફોન નંબર માટે */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        } 
+        /* 📱 Mobile Screen (મોબાઈલ માટે ૧૦૦% પરફેક્ટ ફિટિંગ સેટિંગ) */
+        @media (max-width: 600px) {
+            .shubh-brand-box {
+                padding: 14px 10px;
+                margin-bottom: 15px;
+            }
+            .shubh-main-title {
+                font-size: 2.1rem; /* મોબાઈલમાં અક્ષર સ્ક્રીન મુજબ ફિટ રહેશે */
+                gap: 8px;
+            }
+            .shubh-lightning {
+                font-size: 1.9rem;
+            }
+            .shubh-sub-text {
+                font-size: 0.8rem;
+                letter-spacing: 4px;
+                margin-bottom: 12px;
+            }
+            .shubh-support-box {
+                font-size: 0.88rem;
+                padding: 8px 12px;
+                width: 100%;
+            }
+            .shubh-phone-number {
+                font-size: 1.15rem;
+            }
+        }
+        :root { 
+            --primary-blue: #007bff; 
+            --dark-blue: #0056b3; 
+            --light-blue: #f8f9fa; 
+            --white: #ffffff; 
+            --gray: #e9ecef; 
+            --dark-gray: #6c757d; 
+            --red: #dc3545; 
+            --green: #28a745; 
+            --orange: #fd7e14; 
+            --black: #212529; 
+        }
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; 
+        }
+        body { 
+            background-color: var(--light-blue); 
+            margin: 0; 
+            padding: 15px; 
+            background-image: linear-gradient(to top, var(--primary-blue) 0%, var(--light-blue) 0%); 
+            transition: background-image 1s ease-in-out; 
+            font-size: 16px; 
+        }
+        .container { 
+            max-width: 1300px; 
+            margin: 0 auto; 
+            perspective: 1500px;
+        }
+        .header { 
+            background-color: var(--primary-blue); 
+            color: var(--white); 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            font-size: 2.5rem; 
+            font-weight: bold; 
+        }
+        .logo svg { 
+            width: 50px; 
+            height: 50px; 
+        }
+        .subtitle { 
+            font-size: 1.1rem; 
+            color: #e0e0e0; 
+            margin-top: 5px; 
+            font-weight: bold;
+        }
+        .content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+            gap: 20px; 
+        }
+        .card { 
+            background-color: var(--white); 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            padding: 25px; 
+        }
+        .card-title { 
+            font-size: 1.4rem; 
+            font-weight: 600; 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            margin-bottom: 20px; 
+            border-bottom: 1px solid var(--gray); 
+            padding-bottom: 10px; 
+        }
+        .status-item, .form-group { 
+            margin-bottom: 15px; 
+        }
+        .status-label { 
+            font-weight: 600; 
+            color: var(--dark-gray); 
+        }
+        .status-value { 
+            font-weight: 700; 
+            float: right; 
+            font-size: 1.1rem; 
+        }
+        .indicator { 
+            width: 14px; 
+            height: 14px; 
+            border-radius: 50%; 
+            display: inline-block; 
+            margin-right: 8px; 
+            vertical-align: middle; 
+        }
+        .high { background-color: var(--red); } 
+        .low { background-color: var(--green); }
+        .btn, button { 
+            background-color: var(--primary-blue); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            font-weight: 600; 
+            width: 100%; 
+            margin-top: 10px; 
+        }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 8px; font-size: 1rem; }
+        .protection-msg { padding: 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 1.1rem; margin-top: 15px; }
+        .normal { background-color: #d4edda; color: #155724; }
+        .alert { background-color: #f8d7da; color: #721c24; }
+        .starting { background-color: #fff3cd; color: #856404; animation: pulse-yellow 1.5s infinite; }
+        @keyframes pulse-yellow { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        .footer { margin-top: 30px; text-align: center; }
+        .visiting-card { background: var(--white); border-radius: 12px; padding: 25px; max-width: 400px; margin: 20px auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 5px solid var(--primary-blue); }
+        .visiting-card p { margin: 8px 0; color: var(--dark-gray); font-size: 1.1rem; }
+        .visiting-card .email { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary-blue); }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .protection-value { font-weight: 700; font-size: 1.1rem; color: var(--black); }
+        .protection-value.triggered { color: var(--red); animation: blink 1s infinite; }
+        .full-page-alert { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(220, 53, 69, 0.9); color: white; z-index: 9999; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; font-size: 2rem; font-weight: bold; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-color: rgba(220, 53, 69, 0.9); } 50% { background-color: rgba(220, 53, 69, 0.7); } 100% { background-color: rgba(220, 53, 69, 0.9); } }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        .protection-item { padding: 10px; border-radius: 8px; margin-bottom: 10px; transition: all 0.3s ease; }
+        .protection-active { background-color: #f8d7da; border-left: 5px solid var(--red); animation: blink 1s infinite; }
+        .ets-logo { font-family: 'Arial Black', sans-serif; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+
+        .warranty-3d-card-on-main {
+            background-color: #e9ecef; color: #212529; box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 18px; border: 1px solid rgba(0, 0, 0, 0.1); width: 100%; margin-top: 20px;
+            padding: 20px; text-align: left; transform: rotateY(-10deg) rotateX(10deg);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s;
+            position: relative; overflow: hidden; display: none;
+        }
+        .warranty-3d-card-on-main:hover {
+            transform: rotateY(0) rotateX(0) translateY(-5px);
+            box-shadow: 0px 20px 35px rgba(0, 0, 0, 0.3);
+        }
+        .warranty-3d-card-on-main::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg) translateX(-150%); transition: transform 0.8s;
+        }
+        .warranty-3d-card-on-main:hover::after { transform: skewX(-25deg) translateX(350%); }
+        .warranty-3d-card-on-main .w-card-header h4 { font-size: 1.2rem; color: var(--primary-blue); margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+        .warranty-3d-card-on-main .w-card-body .info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.9rem; }
+        .warranty-3d-card-on-main .info-row .info-label { font-weight: bold; color: var(--dark-gray); }
+        .warranty-3d-card-on-main .info-row .info-value { font-weight: 600; color: var(--black); }
+        .warranty-3d-card-on-main .w-card-footer { margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+        .warranty-3d-card-on-main .info-value.expired-text { color: var(--red); }
+        .warranty-3d-card-on-main .expired-banner { color: var(--red); font-weight: bold; font-size: 1rem; text-align: center; }
+
+        #warranty-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%; animation: gradient 15s ease infinite;
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; perspective: 1500px; overflow-y: auto; padding: 20px;
+        }
+        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 30px; width: 90%; max-width: 450px;
+            text-align: center; color: #fff; display: none;
+        }
+        .glass-card h2 { color: #fff; margin-top: 0; }
+        .main-card-3d {
+            background: rgba(255, 255, 255, 0.2); box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 90%; max-width: 480px; display: none; color: #001a33;
+            transform: rotateY(-20deg) rotateX(15deg);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s;
+            position: relative; overflow: hidden;
+        }
+        .main-card-3d:hover { transform: rotateY(0) rotateX(0) translateY(-10px); box-shadow: 0px 25px 45px rgba(0, 0, 0, 0.4); }
+        #details { padding: 30px 40px; }
+        .card-header h3 { font-size: 26px; color: #1c2e42; margin: 0 0 20px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.4); text-align: left; }
+        .card-body .info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 17px; }
+        .info-row .info-label { font-weight: 500; color: #333; }
+        .info-row .info-value { font-weight: 600; color: #000; }
+        .card-footer { margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.4); }
+        .info-value.expired-text { color: #D32F2F; }
+        .expired-banner { color: #D32F2F; font-weight: bold; font-size: 18px; background-color: rgba(255, 218, 218, 0.8); padding: 10px; border-radius: 8px; text-align: center; }
+        .input-group { margin: 15px 0; text-align: left; }
+        .glass-card input, .glass-card select, .glass-card button { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.5); background-color: rgba(255,255,255,0.3); color: #000; font-size: 16px; box-sizing: border-box; }
+        ::placeholder { color: #333; }
+        .btn-warranty { background: linear-gradient(90deg, #16a085, #1abc9c); color: white; border: none; cursor: pointer; font-weight: bold; }
+        .btn-warranty-secondary { background: linear-gradient(90deg, #8e44ad, #9b59b6); }
+        .btn-warranty-danger { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+        .button-group { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 40px 20px; }
+        .button-group button {flex-grow: 1;}/* 3D Visual Water Tank & Telemetry CSS */
+        .tank-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0; }
+        .water-tank { width: 165px; height: 230px; border: 4px solid #475569; border-radius: 18px 18px 24px 24px; position: relative; background: rgba(10, 15, 30, 0.85); overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.85), 0 0 25px rgba(56, 189, 248, 0.35); }
+        .tank-glass-glare { position: absolute; top: 0; left: 10px; width: 22px; height: 100%; background: linear-gradient(to right, rgba(255,255,255,0.22), rgba(255,255,255,0)); z-index: 5; pointer-events: none; }
+        .water-fill { position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); transition: height 1s cubic-bezier(0.4, 0, 0.2, 1), background 1s ease; box-shadow: inset 0 6px 12px rgba(255,255,255,0.3); }
+        .wave { position: absolute; top: -12px; left: 0; width: 200%; height: 24px; background: radial-gradient(circle at 50% 100%, transparent 8px, #38bdf8 9px); background-size: 24px 24px; animation: waveMove 3s linear infinite; opacity: 0.85; }
+        @keyframes waveMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .tank-markers { position: absolute; right: 8px; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0; font-size: 0.72rem; color: #94a3b8; font-weight: 800; z-index: 6; }
+        .tank-percentage-badge { margin-top: 14px; font-size: 2rem; font-weight: 900; text-align: center; color: var(--primary-blue); }
+        .tank-status-label { font-size: 0.95rem; font-weight: 700; color: var(--dark-gray); margin-top: 3px; }
+        .telemetry-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #ced4da; font-size: 0.95rem; }
+        .telemetry-row:last-child { border-bottom: none; }
+        .telemetry-val { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .status-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .dot-green { background: #28a745; box-shadow: 0 0 8px #28a745; }
+        .dot-red { background: #dc3545; box-shadow: 0 0 8px #dc3545; }
+        .signal-container { margin-top: 15px; }
+        .signal-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; font-weight: 700; }
+        .signal-bar-bg { width: 100%; height: 14px; background: #e9ecef; border-radius: 10px; overflow: hidden; border: 1px solid #ced4da; }
+        .signal-bar-fill { height: 100%; width: 0%; border-radius: 10px; transition: width 0.8s ease, background 0.8s ease; }
+
+    </style>
+</head>
+<body>
+    <div id="fullPageAlert" class="full-page-alert">
+        <h1>⚠️ PROTECTION TRIGGERED!</h1>
+        <p id="alertMessage">System has detected a critical condition</p>
+        <button onclick="document.getElementById('fullPageAlert').style.display = 'none';">Acknowledge</button>
+    </div>
+
+    <div class="container">
+        <header class="header">
+        <!-- ઇમેજ મુજબનું Shubh Electronic Logo & Customer Care Box -->
+            <div class="shubh-brand-box">
+                <div class="shubh-logo-container">
+                    <div class="shubh-main-title">
+                        <span class="shubh-lightning">⚡</span> Shubh
+                    </div>
+                    <div class="shubh-sub-text">ELECTRONIC</div>
+                </div>
+                <div>
+                    <div class="shubh-support-box">
+                        📞 Customer Care Number: 📱 <span class="shubh-phone-number">8460 24 24 25</span>
+                    </div>
+                </div>
+            </div>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v6h-2zm0 8h2v2h-2z"/></svg>
+                <span class="ets-logo">ShaktiPrime®</span>
+            </div>
+            <p class="subtitle">-Global Technologies-</p>
+            <p class="subtitle">AquaWeb Model: AW-SMART-X1 - ShaktiPrime®</p>
+        </header>  
+          <!-- 🔐 Customer Serial Number Input Bar (૧૦૦% Mobile & Laptop Fit) -->
+    <style>
+        .login-responsive-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            max-width: 1050px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .login-input-key {
+            flex: 1.4;
+            min-width: 220px;
+            font-weight: bold;
+            font-family: monospace;
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 1.05rem;
+            border: 2px solid #ced4da;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .login-input-name {
+            flex: 1.2;
+            min-width: 190px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.05rem;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .login-input-pass {
+            flex: 1;
+            min-width: 160px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.05rem;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .login-btn-row {
+            display: flex;
+            gap: 8px;
+            flex: 1.2;
+            min-width: 230px;
+        }
+        .login-btn-row button {
+            margin-top: 0;
+            padding: 11px 18px;
+            font-size: 1rem;
+            flex: 1;
+        }
+        @media (max-width: 768px) {
+            .login-responsive-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .login-input-key, .login-input-name, .login-input-pass {
+                width: 100% !important;
+                min-width: 100% !important;
+            }
+            .login-btn-row {
+                width: 100% !important;
+                min-width: 100% !important;
+            }
+        }
+    </style>
+
+    <div class="card" style="margin-bottom: 25px; border: 2px solid var(--primary-blue); background: #ffffff; text-align: center;">
+        <h3 style="margin: 0 0 8px 0; color: var(--primary-blue); font-size: 1.3rem;">🔐 Customer Device Login & Setup</h3>
+        <p style="margin: 0 0 15px 0; color: var(--dark-gray); font-size: 0.95rem;">તમારો લાઈવ ડેટા લોડ કરવા માટે <b>Serial Key, Location Name</b> અને <b>Password</b> દાખલ કરો:</p>
+        
+        <div class="login-responsive-container">
+            <input type="text" id="inputSerialKey" class="login-input-key" placeholder="Serial Key (e.g. AW-SMART-X1-6809479BE74C)">
+            <input type="text" id="inputDeviceName" class="login-input-name" placeholder="Device Name (e.g. My Water Tank)">
+            <input type="password" id="inputDevicePassword" class="login-input-pass" placeholder="Password ">
+            
+            <div class="login-btn-row">
+                <button onclick="loginWithSerial()" style="background-color: var(--green);">Login Device</button>
+                <button onclick="logoutSerial()" style="background-color: var(--red);">Logout</button>
+            </div>
+        </div>  
+        
+        <div id="authStatusMsg" style="margin-top: 14px; font-weight: bold; font-size: 1rem;">   
+            <span style="color: var(--orange);">⚠️ Serial Number દાખલ કરો જેથી ડેટા લોડ થાય.</span>
+        </div>
+    </div>
+
+     <!-- 📋 Saved Devices & Live IP Card (Image મુજબનું ટેબલ) -->
+    <div class="card" style="margin-bottom: 25px; background: #071322; border: 2px solid #00bcd4; box-shadow: 0 4px 18px rgba(0, 188, 212, 0.3); border-radius: 12px; padding: 18px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 style="margin: 0; color: #ffc107; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                📋 Saved Devices & Live IP:
+            </h3>
+            <span style="color: #90caf9; font-size: 0.85rem;">(કુલ સેવ ડિવાઇસ: <span id="savedDevicesCount">0</span>)</span>
+        </div>
+
+        <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <table style="width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                <thead>
+                    <tr style="border-bottom: 1.5px solid rgba(0, 229, 255, 0.4); color: #00e5ff;">
+                        <th style="padding: 10px 12px;">Device Name</th>
+                        <th style="padding: 10px 12px;">Serial Number</th>
+                        <th style="padding: 10px 12px;">Device (Wi-Fi)</th>
+                        <th style="padding: 10px 12px;">Motor Status</th>
+                        <th style="padding: 10px 12px;">Live IP</th>
+                        <th style="padding: 10px 12px; text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="savedDevicesTableBody">
+                    <tr>
+                        <td colspan="6" style="padding: 20px; text-align: center; color: #8096ab;">
+                            હજુ સુધી કોઈ ડિવાઇસ સેવ નથી. ઉપર Serial Key દાખલ કરી Login કરો.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Main Content (આખું પેજ હંમેશા ઓપન રહેશે) -->
+    <main class="content">
+            <div class="card">
+                <h2 class="card-title">System Status</h2>
+                <div class="status-item"><span class="status-label">Auto Refresh</span>
+                    <label class="switch"><input type="checkbox" id="autoRefreshCheckbox" onclick="toggleAutoRefresh()"><span class="slider"></span></label>
+                </div>
+                <div class="status-grid">  
+                    <div class="status-item" style="background: #eef5ff; padding: 10px 14px; border-radius: 8px; border: 1px dashed #007bff; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                        <span class="status-label" style="color: #0056b3; font-weight: bold;">🔑 Cloud Serial ID:</span>
+                        <span class="status-value" id="cloudSerial" style="color: #007bff; font-family: monospace; font-size: 1.05rem; letter-spacing: 0.5px; float: none; word-break: break-all;">Loading...</span>
+                    </div>
+                   <div class="status-item" style="background: #f0fff4; padding: 10px 14px; border-radius: 8px; border: 1px dashed #28a745; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                        <span class="status-label" style="color: #1e7e34; font-weight: bold;">📍 Device Location / Name:</span>
+                        <span class="status-value" id="cloudDeviceName" style="color: #28a745; font-weight: bold; font-size: 1.05rem; float: none; word-break: break-word;">--</span>
+                    </div>
+                    <div class="status-item"><span class="status-label">Mode:</span><span class="status-value" id="mode">--</span></div>
+                    <div class="status-item"><span class="status-label">Pump:</span><span class="status-value" id="pumpStatus">--</span></div>
+                    <div class="status-item"><span class="status-label">Water Level:</span><span class="status-value" id="waterLevel">--%</span></div>
+                    <div class="status-item"><span class="status-label">Uptime:</span><span class="status-value" id="uptime">--</span></div>
+                    <div class="status-item"><span class="status-label">Voltage:</span><span class="status-value" id="voltage">-- V</span></div>
+                    <div class="status-item"><span class="status-label">Current:</span><span class="status-value" id="current">-- A</span></div>
+                    <div class="status-item"><span class="status-label">Energy:</span><span class="status-value" id="energy">-- kWh</span></div>
+                    <div class="status-item"><span class="status-label">Cost:</span><span class="status-value" id="cost">-- Rs.</span></div>
+                    <div class="status-item"><span class="status-label">Upper Sensor:</span><span class="status-value" id="upperSensor">--</span></div>
+                    <div class="status-item"><span class="status-label">Lower Sensor:</span><span class="status-value" id="lowerSensor">--</span></div>
+                </div>
+                <button onclick="resetEnergyCost()" style="background-color: var(--orange); margin-top: 15px;">Reset Energy Cost</button>
+                <div id="protection-box" class="protection-msg normal">System Operating Normally</div>
+            </div>  
+            <!-- Card: Live 3D Water Tank -->
+            <div class="card">
+                <h2 class="card-title">Live Water Level</h2>
+                <div class="tank-wrapper">
+                    <div class="water-tank">
+                        <div class="tank-glass-glare"></div>
+                        <div class="tank-markers">
+                            <span>100%</span>
+                            <span>75%</span>
+                            <span>50%</span>
+                            <span>25%</span>
+                            <span>0%</span>
+                        </div>
+                        <div class="water-fill" id="waterLevelFill">
+                            <div class="wave" id="waterWave"></div>
+                        </div>
+                    </div>
+                    <div class="tank-percentage-badge" id="tankLevelText">0%</div>
+                    <div class="tank-status-label" id="tankStatusText">Connecting LoRa...</div>
+                </div>
+            </div>
+
+            <!-- Card: Sensors & LoRa Telemetry -->
+            <div class="card">
+                <h2 class="card-title">Sensors & Telemetry</h2>
+                <div class="telemetry-row">
+                    <span class="status-label">Upper Sensor (100%):</span>
+                    <span class="telemetry-val" id="upperSensorVal"><span class="status-dot dot-red"></span> OPEN (0)</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">Sensor Pin 26 (75%):</span>
+                    <span class="telemetry-val" id="p26SensorVal"><span class="status-dot dot-red"></span> OPEN (0)</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">Lower Sensor (50%):</span>
+                    <span class="telemetry-val" id="lowerSensorVal"><span class="status-dot dot-red"></span> OPEN (0)</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">Sensor Pin 25 (25%):</span>
+                    <span class="telemetry-val" id="p25SensorVal"><span class="status-dot dot-red"></span> OPEN (0)</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">LoRa Hardware:</span>
+                    <span class="telemetry-val" id="loraHwVal">Checking...</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">Received Packets:</span>
+                    <span class="telemetry-val" id="loraRxVal">0 pkts</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="status-label">LoRa RSSI:</span>
+                    <span class="telemetry-val" id="loraRssiVal">-- dBm</span>
+                </div>
+                <div class="signal-container">
+                    <div class="signal-header">
+                        <span>LoRa Link Quality</span>
+                        <span id="signalText">NO SIGNAL</span>
+                    </div>
+                    <div class="signal-bar-bg">
+                        <div class="signal-bar-fill" id="signalBar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Control Panel</h2>
+                <div class="btn-grid">
+                    <button id="autoBtn" onclick="setMode(1)">AUTO</button>
+                    <button id="manualBtn" onclick="setMode(0)">MANUAL</button>
+                    <button id="pumpOnBtn" onclick="controlRelay(1)" style="background-color: var(--green);">PUMP ON</button>
+                    <button id="pumpOffBtn" onclick="controlRelay(0)" style="background-color: var(--red);">PUMP OFF</button>
+                    <button id="vcBypassBtn" onclick="setVCBypass()">VC BYPASS</button>
+                    <button id="autoVCBtn" onclick="setAutoVC()">AUTO VC</button>
+                </div>  
+                <!-- 🎙️ Smart Voice Assistant with Live Speech Display & Validation -->
+                <div style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
+                    <select id="voiceLangSelect" style="flex: 1; padding: 11px 8px; border-radius: 8px; border: 2px solid #0284c7; font-weight: bold; font-size: 0.95rem; background: #f0f9ff; color: #0369a1; cursor: pointer;">
+                        <option value="gu-IN" selected>🇮🇳 ગુજરાતી</option>
+                        <option value="hi-IN">🇮🇳 हिन्दी</option>
+                        <option value="en-IN">🇬🇧 English (India)</option>
+                    </select>
+                    <button id="voiceControlBtn" onclick="startVoiceAssistant()" style="flex: 2; margin-top: 0; background: linear-gradient(135deg, #0284c7, #0369a1); font-weight: bold; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        🎙️ બોલીને કંટ્રોલ કરો
+                    </button>
+                </div>
+                <!-- 🗣️ તમે જે બોલશો તે અહીં તે જ ભાષામાં લાઈવ ટાઈપ થશે -->
+                <div id="voiceSpokenBox" style="display: none; margin-top: 8px; padding: 10px 14px; background: #0b1329; color: #38bdf8; border-radius: 8px; font-weight: bold; font-size: 1rem; border: 1.5px solid #0284c7; text-align: left;">
+                    <span id="voiceSpokenLabel">🗣️ તમે બોલ્યા:</span> <span id="voiceSpokenText" style="color: #facc15; font-size: 1.1rem; text-decoration: underline;">--</span>
+                </div>
+                <!-- 📢 કમાન્ડ સાચો છે કે ખોટો તેનું રિઝલ્ટ બોક્સ -->
+                <div id="voiceStatusMsg" style="display: none; padding: 10px; border-radius: 8px; margin-top: 8px; text-align: center; font-weight: bold; font-size: 0.95rem;"></div>
+                <button id="sensorTypeBtn" onclick="setSensorType()">Sensor Type</button>
+                <div class="btn-grid">
+                    <button onclick="restartSystem()" style="background-color: var(--orange);">Restart System</button>
+                    <button onclick="openUptimeReset()" style="background-color: var(--dark-gray);">Reset Uptime</button>
+                </div>
+                <button onclick="triggerQRReset()" style="background-color: #8e44ad; margin-top: 10px; font-weight: bold;">QR Code Generator (WiFi Reset)</button>
+                <button onclick="openWarranty()" style="background-color: var(--dark-blue);">Warranty</button>
+                <div id="warranty-display-area" class="warranty-3d-card-on-main"></div>
+            </div>  
+               <div class="card">
+                <h2 class="card-title">Protection Status</h2>
+                <div id="ovItem" class="protection-item">
+                    <span class="status-label"><span class="indicator low" id="ovLed"></span>Over Voltage</span>
+                    <span class="status-value"><span id="ovValue" class="protection-value">-- V</span></span>
+                </div>
+                <div id="uvItem" class="protection-item">
+                    <span class="status-label"><span class="indicator low" id="uvLed"></span>Under Voltage</span>
+                    <span class="status-value"><span id="uvValue" class="protection-value">-- V</span></span>
+                </div>
+                <div id="ocItem" class="protection-item">
+                    <span class="status-label"><span class="indicator low" id="ocLed"></span>Over Current</span>
+                    <span class="status-value"><span id="ocValue" class="protection-value">-- A</span></span>
+                </div>
+                <div id="ucItem" class="protection-item">
+                    <span class="status-label"><span class="indicator low" id="ucLed"></span>Under Current</span>
+                    <span class="status-value"><span id="ucValue" class="protection-value">-- A</span></span>
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="card-title">WiFi Settings</h2>
+                <div class="status-item"><span class="status-label">IP Address:</span><span class="status-value" id="ipAddress">--</span></div>  
+                <form onsubmit="saveWifiCloud(event)">
+                    <div class="form-group"><label>SSID:</label><input type="text" id="wifi_ssid_input" name="ssid" required></div>
+                    <div class="form-group"><label>Password:</label><input type="password" id="wifi_pass_input" name="password"></div>
+                    <button type="submit" class="btn">Save & Restart</button>
+                </form>
+            </div>
+            <div class="card">
+            <h2 class="card-title">General Settings</h2>  
+            <form onsubmit="saveGeneralCloud(event)">
+                <div class="form-group"><label>Unit Price (Rs./kWh):</label><input type="number" step="0.01" name="price" id="price"></div>
+                <div class="form-group"><label>Under Current (A):</label><input type="number" step="0.1" name="uc" id="uc"></div>
+                <div class="form-group"><label>Over Current (A):</label><input type="number" step="0.1" name="oc" id="oc"></div>
+                <button type="submit" class="btn" style="background-color: var(--green);">Save General Settings</button>
+                <hr>
+                <div class="form-group">
+                    <label>Relay/Pump Name (Alexa/Google Voice):</label> 
+                    <input type="text" id="relayNameInput" placeholder="Enter Name (Default: Pump)">
+                    <button type="button" class="btn" onclick="saveRelayNameCloud()" style="background-color: #6f42c1; margin-top: 5px;">Update Name & Restart</button>
+                </div>  
+                <hr>
+                <div class="form-group" style="background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #ced4da;">
+                    <label style="font-weight: bold; color: var(--primary-blue);">🔐 Change Device Access Password:</label>
+                    <input type="password" id="devOldPass" placeholder="Enter Current Password" style="margin-top: 6px;">
+                    <input type="password" id="devNewPass" placeholder="Enter New Password (min 4 chars)" style="margin-top: 6px;">
+                    <button type="button" class="btn" onclick="changeDevicePasswordCloud()" style="background-color: var(--primary-blue); margin-top: 8px;">Update Password Permanently</button>
+                </div>
+            </form>
+            <hr>
+            <div id="lockSection">
+                <h2 class="card-title">⚠️ Advanced Calibration (Locked)</h2>
+                <div class="form-group">
+                    <label>Enter Admin Password:</label>
+                    <input type="password" id="advPass" placeholder="Enter Password">
+                </div>
+                <button type="button" class="btn" onclick="unlockAdvanced()" style="background-color: var(--dark-gray);">Unlock Advanced Settings</button>
+            </div>
+            <div id="advancedSettings" style="display:none; border: 2px solid var(--red); padding: 10px; border-radius: 8px; margin-top: 15px;">
+                <h2 class="card-title" style="color: var(--red);">System Calibration</h2>
+                <form onsubmit="saveCalibrationCloud(event)">
+                    <div class="form-group"><label>Over Voltage (V):</label><input type="number" step="1" name="ov" id="ov"></div>
+                    <div class="form-group"><label>Under Voltage (V):</label><input type="number" step="1" name="uv" id="uv"></div>
+                    <div class="form-group"><label>Voltage Cal:</label><input type="number" step="0.1" name="vcal" id="vcal"></div>
+                    <div class="form-group"><label>Current Cal:</label><input type="number" step="0.1" name="ccal" id="ccal"></div>
+                    <button type="submit" class="btn" style="background-color: var(--red);">Save Calibration (Permanent)</button>
+                </form>
+            </div> 
+        </div>
+        
+        </main>  
+        <footer class="footer">
+            <div class="visiting-card">
+                <p>© 2025 ShaktiPrime®- Water Controller</p>
+                <p><b>ShaktiPrime®</b></p>
+                <p>Email: <a href="mailto:info.shaktiprime@gmail.com" class="email">info.shaktiprime@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+            function unlockAdvanced() {
+                var pass = document.getElementById('advPass').value;
+                if(pass === '123456789') {
+                    document.getElementById('advancedSettings').style.display = 'block';
+                    document.getElementById('lockSection').style.display = 'none';
+                } else { 
+                    alert('Incorrect Password!'); 
+                }
+            }
+            
+            async function saveGeneralCloud(event) {
+                event.preventDefault();
+                if (!activeSerialKey) { alert("કૃપા કરીને પહેલા Serial Number દાખલ કરો!"); return; }
+                const price = parseFloat(document.getElementById('price').value);
+                const uc = parseFloat(document.getElementById('uc').value);
+                const oc = parseFloat(document.getElementById('oc').value);
+
+                // ૧. મેઈન નોડમાં તરત જ અપડેટ કરો
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ unitPrice: price, uct: uc, oct: oc })
+                });
+
+                // ૨. ESP32 Flash Preferences માટે કમાન્ડ મોકલો
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ price: price, uc: uc, oc: oc, has_update: true })
+                });
+
+                alert("✅ General Settings Saved to Flash & Cloud!");
+            }
+
+            async function saveCalibrationCloud(event) {
+                event.preventDefault();
+                if (!activeSerialKey) { alert("કૃપા કરીને પહેલા Serial Number દાખલ કરો!"); return; }
+                const ov = parseFloat(document.getElementById('ov').value);
+                const uv = parseFloat(document.getElementById('uv').value);
+                const vcal = parseFloat(document.getElementById('vcal').value);
+                const ccal = parseFloat(document.getElementById('ccal').value);
+
+                // ૧. મેઈન નોડમાં તરત અપડેટ
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ovt: ov, uvt: uv, vcal: vcal, ccal: ccal })
+                });
+
+                // ૨. ESP32 Flash Calibration સેવિંગ માટે કમાન્ડ
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ov: ov, uv: uv, vcal: vcal, ccal: ccal, has_update: true })
+                });
+
+                alert("✅ System Calibration Saved Permanently!");
+            }
+
+            async function saveRelayNameCloud() {
+                if (!activeSerialKey) { alert("કૃપા કરીને પહેલા Serial Number દાખલ કરો!"); return; }
+                const rName = document.getElementById('relayNameInput').value.trim();
+                if (!rName) { alert("કૃપા કરીને નામ દાખલ કરો!"); return; }
+
+                // ૧. મેઈન નોડ પર લાઈવ અપડેટ
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ r_name: rName })
+                });
+
+                // ૨. ESP32 Preferences માટે કમાન્ડ
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ r_name: rName, has_update: true })
+                });
+
+                alert("✅ Relay Name Saved! Updating ESP32...");
+            }
+
+            function saveWifiCloud(event) {
+                event.preventDefault();
+                if (!activeSerialKey) { alert("કૃપા કરીને પહેલા Serial Number દાખલ કરો!"); return; }
+                const ssid = document.getElementById('wifi_ssid_input').value;
+                const pass = document.getElementById('wifi_pass_input').value;
+
+                fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ new_ssid: ssid, new_pass: pass, has_update: true })
+                }).then(() => alert("WiFi Credentials Sent to Cloud! Device will restart."));
+            }
+    </script>
+
+    <div id="warranty-overlay">
+        <div class="glass-card" id="passwordCard">
+            <h2>Enter Warranty Password</h2>
+            <div class="input-group"><input type="password" id="passwordInput" placeholder="Enter password"></div>
+            <button class="btn-warranty" onclick="checkPassword()">Submit</button>
+            <button class="btn-warranty-danger" onclick="closeOverlays()" style="margin-top: 10px;">Back</button>
+        </div>
+
+        <div class="glass-card" id="uptimePasswordCard">
+            <h2>Enter Uptime Reset Password</h2>
+            <div class="input-group"><input type="password" id="uptimePasswordInput" placeholder="Enter password"></div>
+            <button class="btn-warranty" onclick="submitUptimeReset()">Reset Uptime</button>
+            <button class="btn-warranty-danger" onclick="closeOverlays()" style="margin-top: 10px;">Cancel</button>
+        </div>
+
+        <div class="main-card-3d" id="mainCard">
+            <div id="details"></div>
+            <div class="button-group">
+                <button class="btn-warranty" onclick="showAddEditForm()">Add / Edit Details</button>
+                <button id="toggleBtn" class="btn-warranty-secondary" onclick="toggleMainPageVisibility()"></button>
+            </div>
+            <div class="button-group">
+                <button class="btn-warranty-secondary" onclick="showChangePasswordForm()">Change Password</button>
+                <button class="btn-warranty-danger" onclick="clearWarrantyData()">Clear All Data</button>
+            </div>
+            <button class="btn" onclick="closeOverlays()" style="margin: 0 40px 20px 40px;">Close</button>
+        </div>
+        <div class="glass-card" id="formCard">
+            <h2 id="formTitle">Add / Edit Warranty</h2>
+            <div class="input-group"><label>Purchase Date:</label><input type="date" id="purchaseDate"></div>
+            <div class="input-group"><label>Duration:</label><input type="number" id="duration" placeholder="Enter duration"></div>
+            <div class="input-group"><label>Duration Type:</label><select id="durationType"><option value="months">Months</option><option value="years">Years</option></select></div>
+            <div class="input-group"><label>Type:</label><select id="warrantyType"><option value="Warranty">Warranty</option><option value="Guarantee">Guarantee</option></select></div>
+            <button class="btn-warranty" onclick="saveData()">Save Details</button>
+            <button class="btn-warranty-danger" onclick="cancelForm()" style="margin-top: 10px;">Cancel</button>
+        </div>
+        <div class="glass-card" id="changePasswordCard">
+            <h2>Change Warranty Password</h2>
+            <div class="input-group"><label>Old Password:</label><input type="password" id="oldPassword" placeholder="Enter current password"></div>
+            <div class="input-group"><label>New Password:</label><input type="password" id="newPassword" placeholder="Enter new password"></div>
+            <button class="btn-warranty" onclick="changePassword()">Update Password</button>
+            <button class="btn-warranty-danger" onclick="cancelForm()" style="margin-top: 10px;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let refreshIntervalId = null;
+        let lastAlertState = null;
+        let currentPassword = null; 
+        let warrantyData = {};
+
+          // ૧. તમારો Firebase Realtime Database URL અહીં નાખો (છેલ્લે / ન મૂકવો)
+        const FIREBASE_BASE_URL = "https://aquaweb-smart-water-level-default-rtdb.asia-southeast1.firebasedatabase.app";
+        let activeSerialKey = localStorage.getItem("shakti_customer_serial") || "";
+       
+        let activeDevicePass = localStorage.getItem("shakti_device_pass") || "";
+
+         let activeDeviceName = localStorage.getItem("shakti_device_name") || "";
+          // સેવ કરેલા ડિવાઇસીસનું લિસ્ટ
+        let savedDevices = JSON.parse(localStorage.getItem("shakti_saved_devices") || "[]");
+        // જૂની સેવ કી હોય અને લિસ્ટ ખાલી હોય તો પહેલું ડિવાઇસ આપમેળે લિસ્ટમાં ઉમેરો
+        if (savedDevices.length === 0 && activeSerialKey) {
+            savedDevices.push({
+                serial: activeSerialKey,
+                name: activeDeviceName || "My Water Tank",
+                pass: activeDevicePass || "1234"
+            });
+            localStorage.setItem("shakti_saved_devices", JSON.stringify(savedDevices));
+        }
+
+        // ટેબલ રેન્ડર કરવાનું ફંક્શન
+        function renderSavedDevicesTable(liveStatusMap = {}) {
+            const tbody = document.getElementById('savedDevicesTableBody');
+            const countEl = document.getElementById('savedDevicesCount');
+            if (countEl) countEl.textContent = savedDevices.length;
+            if (!tbody) return;
+
+            if (savedDevices.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="padding: 20px; text-align: center; color: #8096ab;">કોઈ ડિવાઇસ સેવ નથી. ઉપર Serial Number નાખીને Login કરો.</td></tr>`;
+                return;
+            }
+
+            let html = "";
+            savedDevices.forEach((dev) => {
+                const isActive = (dev.serial === activeSerialKey);
+                const info = liveStatusMap[dev.serial] || {};
+                
+                // સાચું ઓનલાઇન / ઓફલાઇન લોજિક
+                const isOnline = (info.online === true);
+                const wifiBadge = isOnline 
+                    ? `<span style="color: #00e676; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">🟢 ONLINE</span>`
+                    : `<span style="color: #ff1744; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">🔴 OFFLINE</span>`;
+                // મોટર સ્ટેટસ
+                let motorBadge = `<span style="color: #64748b;">--</span>`;
+                if (isOnline && info.motor !== undefined) {
+                    motorBadge = info.motor 
+                        ? `<span style="color: #00e676; font-weight: bold;">🟢 RUNNING</span>`
+                        : `<span style="color: #ff1744; font-weight: bold;">🔴 STOPPED</span>`;
+                }
+
+                // લાઈવ IP લિંક (ક્લિક કરતાં લોકલ ESP32 ખૂલશે)
+                let ipDisplay = `<span style="color: #64748b;">--</span>`;
+                if (isOnline && info.ip && info.ip !== "Disconnected" && info.ip !== "0.0.0.0") {
+                    ipDisplay = `<a href="http://${info.ip}" target="_blank" style="color: #38bdf8; text-decoration: underline; font-family: monospace; font-weight: bold;">🔗 ${info.ip}</a>`;
+                }
+
+                // એક્ટિવ ડિવાઇસ હોય તો સ્ટાર અને હાઇલાઇટ આપો
+                const displayName = isActive ? `${dev.name || 'Device'} <span style="color:#ffc107;">★</span>` : (dev.name || 'Device');
+                const rowBg = isActive ? "background: rgba(0, 188, 212, 0.08);" : "";
+
+                html += `
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); ${rowBg}">
+                    <td style="padding: 12px; font-weight: bold; color: ${isActive ? '#00e676' : '#ffffff'}; font-size: 1rem;">
+                        ${displayName}
+                    </td>
+                    <td style="padding: 12px; font-family: monospace; font-weight: bold; color: #ffb74d;">
+                        ${dev.serial}
+                    </td>
+                    <td style="padding: 12px;">${wifiBadge}</td>
+                    <td style="padding: 12px;">${motorBadge}</td>
+                    <td style="padding: 12px;">${ipDisplay}</td>
+                    <td style="padding: 12px; text-align: center;">
+                        <button onclick="viewSavedDevice('${dev.serial}')" style="width: auto; padding: 6px 14px; margin: 0 4px; background: #00bcd4; color: #000; font-weight: bold; font-size: 0.85rem; border-radius: 6px; cursor: pointer; border: none;">⚡ View</button>
+                        <button onclick="deleteSavedDevice('${dev.serial}')" style="width: auto; padding: 6px 10px; margin: 0 4px; background: #d32f2f; color: #fff; font-size: 0.85rem; border-radius: 6px; cursor: pointer; border: none;">🗑️</button>
+                    </td>
+                </tr>`;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // સેવ કરેલું ડિવાઇસ View કરવું (ડાયરેક્ટ સ્વિચિંગ)
+        function viewSavedDevice(serial) {
+            const found = savedDevices.find(d => d.serial === serial);
+            if (!found) return;
+
+            activeSerialKey = found.serial;
+            activeDeviceName = found.name;
+            activeDevicePass = found.pass || "1234";
+
+            localStorage.setItem("shakti_customer_serial", activeSerialKey);
+            localStorage.setItem("shakti_device_name", activeDeviceName);
+            localStorage.setItem("shakti_device_pass", activeDevicePass);
+
+            document.getElementById('inputSerialKey').value = activeSerialKey;
+            document.getElementById('inputDeviceName').value = activeDeviceName;
+            document.getElementById('inputDevicePassword').value = activeDevicePass;
+
+            if (refreshIntervalId) clearInterval(refreshIntervalId);
+            refreshIntervalId = setInterval(updateStatus, 2500);
+            updateStatus(true);
+        }
+
+        // ડિવાઇસ લિસ્ટમાંથી ડિલીટ કરવું
+        function deleteSavedDevice(serial) {
+            if (!confirm(`શું તમે '${serial}' ને સેવ લિસ્ટમાંથી કાઢી નાખવા માંગો છો?`)) return;
+
+            savedDevices = savedDevices.filter(d => d.serial !== serial);
+            localStorage.setItem("shakti_saved_devices", JSON.stringify(savedDevices));
+
+            // જો ડીલીટ થયેલું ડિવાઇસ જ અત્યારે ચાલુ હોય તો લોગઆઉટ કરો
+            if (activeSerialKey === serial) {
+                logoutSerial();
+            } else {
+                renderSavedDevicesTable();
+            }
+        }
+
+        function resetPlaceholders() {
+            if (document.getElementById('cloudSerial')) document.getElementById('cloudSerial').textContent = "Not Connected";
+            if (document.getElementById('cloudDeviceName')) document.getElementById('cloudDeviceName').textContent = "--";
+            document.getElementById('mode').textContent = "--";
+            document.getElementById('pumpStatus').textContent = "--";
+            document.getElementById('waterLevel').textContent = "--%";
+            document.getElementById('uptime').textContent = "--";
+            document.getElementById('voltage').textContent = "-- V";
+            document.getElementById('current').textContent = "-- A";
+            document.getElementById('energy').textContent = "-- kWh";
+            document.getElementById('cost').textContent = "-- Rs.";
+            document.getElementById('upperSensor').innerHTML = `<span class="indicator low"></span> --`;
+            document.getElementById('lowerSensor').innerHTML = `<span class="indicator low"></span> --`;
+
+            const fill = document.getElementById('waterLevelFill');
+            const lvlText = document.getElementById('tankLevelText');
+            const stText = document.getElementById('tankStatusText');
+            if (fill && lvlText) {
+                fill.style.height = '0%';
+                lvlText.textContent = '0%';
+                stText.textContent = 'Enter Serial Key Above';
+            }
+            const hwEl = document.getElementById('loraHwVal');
+            if (hwEl) hwEl.textContent = 'Awaiting Serial...';
+            const sigBar = document.getElementById('signalBar');
+            const sigTxt = document.getElementById('signalText');
+            if (sigBar && sigTxt) {
+                sigBar.style.width = '0%';
+                sigTxt.textContent = 'NO SIGNAL';
+            }
+            const pBox = document.getElementById('protection-box');
+            if (pBox) {
+                pBox.className = 'protection-msg starting';
+                pBox.textContent = 'Waiting for Serial Number...';
+            }
+        }
+
+        async function loginWithSerial() {
+            const inputVal = document.getElementById('inputSerialKey').value.trim().toUpperCase();
+            const inputName = document.getElementById('inputDeviceName').value.trim();
+            const inputPass = document.getElementById('inputDevicePassword').value.trim();
+
+            if (!inputVal) { alert("કૃપા કરીને Serial Number દાખલ કરો!"); return; }
+            if (!inputPass) { alert("કૃપા કરીને Password દાખલ કરો! (Default: 1234)"); return; }
+
+            document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--primary-blue);">⏳ Verifying Password with Cloud...</span>`;
+
+            try {
+                const res = await fetch(`${FIREBASE_BASE_URL}/devices/${inputVal}.json`);
+                const data = await res.json();
+
+                if (!data || data === null) {
+                    alert("❌ આ Serial Number મળ્યો નથી અથવા ડિવાઇસ ઓફલાઇન છે!");
+                    resetPlaceholders();
+                    return;
+                }
+
+                // ડિફોલ્ટ પાસવર્ડ ૧૨૩૪ રહેશે જો ફ્લેશમાં સેટ ન હોય
+                const correctPass = (data.dev_pass !== undefined && data.dev_pass !== "") ? data.dev_pass : "1234";
+
+                if (inputPass !== correctPass) {
+                    alert("❌ ખોટો પાસવર્ડ! કૃપા કરીને સાચો પાસવર્ડ દાખલ કરો.");
+                    document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--red);">❌ ખોટો પાસવર્ડ! ઍક્સેસ નકારવામાં આવ્યો.</span>`;
+                    resetPlaceholders();
+                    return;
+                }
+
+                activeSerialKey = inputVal;
+                activeDevicePass = inputPass;
+
+                // જો નવું નામ નાખ્યું હોય તો તે Firebase અને ESP32 Flash માં સેવ થશે
+                let finalName = inputName;
+                if (!finalName && data.dev_name) {
+                    finalName = data.dev_name;
+                } else if (!finalName) {
+                    finalName = "My Water Tank";
+                }
+
+                activeDeviceName = finalName;
+                localStorage.setItem("shakti_customer_serial", activeSerialKey);
+                localStorage.setItem("shakti_device_pass", activeDevicePass);
+                localStorage.setItem("shakti_device_name", activeDeviceName);
+
+                document.getElementById('inputDeviceName').value = activeDeviceName;
+                 // Saved Devices લિસ્ટમાં ઉમેરો અથવા નામ અપડેટ કરો
+                const existIdx = savedDevices.findIndex(d => d.serial === activeSerialKey);
+                if (existIdx >= 0) {
+                    savedDevices[existIdx].name = activeDeviceName;
+                    savedDevices[existIdx].pass = activeDevicePass;
+                } else {
+                    savedDevices.push({
+                        serial: activeSerialKey,
+                        name: activeDeviceName,
+                        pass: activeDevicePass
+                    });
+                }
+                localStorage.setItem("shakti_saved_devices", JSON.stringify(savedDevices));
+
+                // જો નામ બદલ્યું હોય તો Firebase અને ESP32 Flash Preferences માં અપડેટ મોકલો
+                if (inputName && inputName !== data.dev_name) {
+                    await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ dev_name: finalName })
+                    });
+                    await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ dev_name: finalName, has_update: true })
+                    });
+                }
+
+                alert("✅ Login Successful! ડિવાઇસ લિંક થઈ ગયું છે.");
+
+                if (refreshIntervalId) clearInterval(refreshIntervalId);
+                refreshIntervalId = setInterval(updateStatus, 2500);
+                updateStatus(true);
+
+            } catch (err) {
+                alert("ઇન્ટરનેટ કનેક્શન તપાસો!");
+                resetPlaceholders();
+            }
+        }
+
+        function logoutSerial() {
+            // બધો જ ડેટા (Serial Key, Name અને Password) Delete / Clear કરવો
+            localStorage.removeItem("shakti_customer_serial");
+            localStorage.removeItem("shakti_device_pass");
+            localStorage.removeItem("shakti_device_name");
+
+            activeSerialKey = "";
+            activeDevicePass = "";
+            activeDeviceName = "";
+
+            document.getElementById('inputSerialKey').value = "";
+            document.getElementById('inputDeviceName').value = "";
+            document.getElementById('inputDevicePassword').value = "";
+            document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--orange);">⚠️ Serial Number દાખલ કરો જેથી ડેટા લોડ થાય.</span>`;
+            
+            resetPlaceholders();
+            if (refreshIntervalId) clearInterval(refreshIntervalId);
+            alert("Serial Key & Device Name Cleared / Deleted!");
+        }
+
+        async function changeDevicePasswordCloud() {
+            if (!activeSerialKey) { alert("પહેલા Login કરો!"); return; }
+            const oldP = document.getElementById('devOldPass').value.trim();
+            const newP = document.getElementById('devNewPass').value.trim();
+
+            if (!oldP || !newP) { alert("બંને પાસવર્ડ બોક્સ ભરો!"); return; }
+            if (newP.length < 4) { alert("નવો પાસવર્ડ ઓછામાં ઓછો 4 અક્ષરનો હોવો જોઈએ!"); return; }
+
+            const res = await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`);
+            const data = await res.json();
+            const correctPass = (data && data.dev_pass) ? data.dev_pass : "1234";
+
+            if (oldP !== correctPass) {
+                alert("❌ જૂનો પાસવર્ડ ખોટો છે!");
+                return;
+            }
+
+            // ૧. Firebase મેઈન નોડમાં અપડેટ કરો
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dev_pass: newP })
+            });
+
+            // ૨. ESP32 Flash Preferences માટે સેન્ડ કરો જેથી રીસ્ટાર્ટ પછી પણ સેવ રહે
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dev_pass: newP, has_update: true })
+            });
+
+            localStorage.setItem("shakti_device_pass", newP);
+            activeDevicePass = newP;
+            document.getElementById('devOldPass').value = '';
+            document.getElementById('devNewPass').value = '';
+
+            alert("✅ નવો Password સફળતાપૂર્વક ESP32 ની Flash Memory અને Cloud માં સેવ થઈ ગયો છે!");
+        }
+
+        function updateStatus(isFirstLoad = false) {
+            // જો કસ્ટમરે Serial Key ન નાખ્યો હોય તો લાઈવ ડેટા ફેચ નહીં થાય (બધું ખાલી રહેશે)
+            if (!activeSerialKey) {
+                resetPlaceholders();
+                document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--orange);">⚠️ Serial Number દાખલ કરો જેથી ડેટા લોડ થાય.</span>`;
+                return;
+            }
+
+            // Firebase માંથી માત્ર આ જ Serial Number નો ડેટા આવશે
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`)
+            .then(r => r.json())
+            .then(data => {
+                if (!data || data === null || (!data.serial && !data.level && data.pump === undefined)) {
+                    resetPlaceholders();
+                    document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--red);">❌ અમાન્ય Serial Number (${activeSerialKey}) અથવા ડિવાઇસ ઓફલાઇન છે!</span>`;
+                    return;
+                }
+
+                // સાચો Serial Key હોય તો જ ડેટા આવશે
+                document.getElementById('authStatusMsg').innerHTML = `<span style="color:var(--green);">✅ Live Linked: <b>${data.serial || activeSerialKey}</b></span>`;
+                document.getElementById('inputSerialKey').value = activeSerialKey;
+
+                // Firebase ડેટા મેપિંગ
+                data.autoMode = (data.autoMode !== undefined) ? data.autoMode : (data.auto !== undefined ? data.auto : true);
+                data.relayState = (data.relayState !== undefined) ? data.relayState : (data.pump !== undefined ? data.pump : false);
+                data.tankLevel = (data.tankLevel !== undefined) ? data.tankLevel : (data.level || 0);
+                data.voltage = (data.voltage !== undefined) ? data.voltage : (data.volt || 0);
+                data.current = (data.current !== undefined) ? data.current : (data.curr || 0);
+                data.energy = (data.energy !== undefined) ? data.energy : 0;
+                data.cost = (data.cost !== undefined) ? data.cost : (data.energy * 1.0);
+                data.uptime = data.uptime || '--';
+                data.protectionMessage = data.protectionMessage || data.msg || 'System Normal';  
+                // ESP32 ના ઓરિજિનલ સેન્સર ડેટાનું લાઈવ મેપિંગ (ડુપ્લિકેટ લાઈનો હટાવી દીધી)
+                data.upperSensorState = (data.upper !== undefined) ? (data.upper == 1) : (data.tankLevel >= 100);
+                data.lowerSensorState = (data.lower !== undefined) ? (data.lower == 1) : (data.tankLevel >= 50);
+                data.p25SensorState = (data.p25 !== undefined) ? (data.p25 == 1) : (data.tankLevel >= 25);
+                data.p26SensorState = (data.p26 !== undefined) ? (data.p26 == 1) : (data.tankLevel >= 75);
+                data.loraConnected = (data.loraConnected !== undefined) ? data.loraConnected : (data.lora !== undefined ? data.lora : false);
+                data.loraRxCount = data.loraRxCount || 1;
+                data.loraRssi = data.loraRssi || (data.rssi || -70);
+                data.signalPercent = data.signalPercent || (data.signal || 80);
+
+                if (document.getElementById('cloudSerial')) {
+                    document.getElementById('cloudSerial').textContent = data.serial || activeSerialKey;
+                }  
+                 if (document.getElementById('cloudDeviceName')) {
+                    document.getElementById('cloudDeviceName').textContent = data.dev_name || activeDeviceName || "My Water Tank";
+                }
+                if (document.activeElement !== document.getElementById('inputDeviceName') && data.dev_name) {
+                    document.getElementById('inputDeviceName').value = data.dev_name;
+                }
+                document.getElementById('mode').textContent = data.autoMode ? 'Auto' : 'Manual';
+                document.getElementById('pumpStatus').textContent = data.relayState ? 'ON' : 'OFF';
+                document.getElementById('waterLevel').textContent = data.tankLevel + '%';
+                document.getElementById('uptime').textContent = data.uptime;
+                document.getElementById('voltage').textContent = data.voltage.toFixed(1) + ' V';
+                document.getElementById('current').textContent = data.current.toFixed(2) + ' A';
+                document.getElementById('energy').textContent = data.energy.toFixed(3) + ' kWh';
+                document.getElementById('cost').textContent = data.cost.toFixed(2) + ' Rs.';
+                document.getElementById('upperSensor').innerHTML = `<span class="indicator ${data.upperSensorState ? 'high' : 'low'}"></span> ${data.upperSensorState ? 'HIGH' : 'LOW'}`;
+                document.getElementById('lowerSensor').innerHTML = `<span class="indicator ${data.lowerSensorState ? 'high' : 'low'}"></span> ${data.lowerSensorState ? 'HIGH' : 'LOW'}`;
+                
+                const isFault = data.protectionMessage.includes("FAULT"); 
+                const isStarting = data.protectionMessage.includes("Starting");
+
+                // Live 3D Tank Animation & Percentage
+                const fill = document.getElementById('waterLevelFill');
+                const lvlText = document.getElementById('tankLevelText');
+                const stText = document.getElementById('tankStatusText');
+                if (fill && lvlText) {
+                    fill.style.height = data.tankLevel + '%';
+                    lvlText.textContent = data.tankLevel + '%';
+
+                    if (data.tankLevel >= 100) {
+                        fill.style.background = 'linear-gradient(180deg, #10b981 0%, #059669 100%)';
+                        lvlText.style.color = '#10b981';
+                        stText.textContent = 'Tank Full (100%)';
+                    } else if (data.tankLevel >= 75) {
+                        fill.style.background = 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)';
+                        lvlText.style.color = '#0284c7';
+                        stText.textContent = 'Tank 3/4 Full (75%)';
+                    } else if (data.tankLevel >= 50) {
+                        fill.style.background = 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)';
+                        lvlText.style.color = '#0284c7';
+                        stText.textContent = 'Tank Half (50%)';
+                    } else if (data.tankLevel >= 25) {
+                        fill.style.background = 'linear-gradient(180deg, #f59e0b 0%, #d97706 100%)';
+                        lvlText.style.color = '#d97706';
+                        stText.textContent = 'Tank Low (25%)';
+                    } else {
+                        fill.style.background = 'linear-gradient(180deg, #ef4444 0%, #b91c1c 100%)';
+                        lvlText.style.color = '#ef4444';
+                        stText.textContent = 'Tank Empty (0%)';
+                    }
+                }
+
+                // 4 Sensor Status Telemetry
+                const uEl = document.getElementById('upperSensorVal');
+                const lEl = document.getElementById('lowerSensorVal');
+                const p25El = document.getElementById('p25SensorVal');
+                const p26El = document.getElementById('p26SensorVal');
+                if (uEl) uEl.innerHTML = `<span class="status-dot ${data.upperSensorState ? 'dot-green' : 'dot-red'}"></span> ${data.upperSensorState ? 'TOUCHED (1)' : 'OPEN (0)'}`;
+                if (p26El) p26El.innerHTML = `<span class="status-dot ${data.p26SensorState ? 'dot-green' : 'dot-red'}"></span> ${data.p26SensorState ? 'TOUCHED (1)' : 'OPEN (0)'}`;
+                if (lEl) lEl.innerHTML = `<span class="status-dot ${data.lowerSensorState ? 'dot-green' : 'dot-red'}"></span> ${data.lowerSensorState ? 'TOUCHED (1)' : 'OPEN (0)'}`;
+                if (p25El) p25El.innerHTML = `<span class="status-dot ${data.p25SensorState ? 'dot-green' : 'dot-red'}"></span> ${data.p25SensorState ? 'TOUCHED (1)' : 'OPEN (0)'}`;
+
+                // LoRa Hardware, Rx Count & Signal Quality
+                const hwEl = document.getElementById('loraHwVal');
+                const rxEl = document.getElementById('loraRxVal');
+                const rssiEl = document.getElementById('loraRssiVal');
+                const sigBar = document.getElementById('signalBar');
+                const sigTxt = document.getElementById('signalText');
+
+                if (hwEl) hwEl.innerHTML = `<span class="status-dot ${data.loraConnected ? 'dot-green' : 'dot-red'}"></span> ${data.loraConnected ? 'Ra-02 Linked (433MHz)' : 'Disconnected'}`;
+                if (rxEl) rxEl.textContent = data.loraRxCount + ' pkts';
+                if (rssiEl) rssiEl.textContent = data.loraRssi + ' dBm';
+
+                if (sigBar && sigTxt) {
+                    if (!data.loraConnected) {
+                        sigBar.style.width = '10%';
+                        sigBar.style.background = '#ef4444';
+                        sigTxt.textContent = 'NO SIGNAL';
+                        sigTxt.style.color = '#ef4444';
+                    } else {
+                        sigBar.style.width = data.signalPercent + '%';
+                        if (data.signalPercent <= 25) {
+                            sigBar.style.background = '#ef4444';
+                            sigTxt.textContent = data.signalPercent + '% (WEAK)';
+                            sigTxt.style.color = '#ef4444';
+                        } else if (data.signalPercent <= 50) {
+                            sigBar.style.background = '#f97316';
+                            sigTxt.textContent = data.signalPercent + '% (FAIR)';
+                            sigTxt.style.color = '#f97316';
+                        } else if (data.signalPercent <= 75) {
+                            sigBar.style.background = '#eab308';
+                            sigTxt.textContent = data.signalPercent + '% (GOOD)';
+                            sigTxt.style.color = '#eab308';
+                        } else {
+                            sigBar.style.background = '#10b981';
+                            sigTxt.textContent = data.signalPercent + '% (STRONG)';
+                            sigTxt.style.color = '#10b981';
+                        }
+                    }
+                }
+                
+                updateProtectionValue('ovValue', data.voltage.toFixed(1) + ' V', isFault && data.protectionMessage.includes("Over Voltage"));
+                updateProtectionValue('uvValue', data.voltage.toFixed(1) + ' V', isFault && data.protectionMessage.includes("Under Voltage"));
+                updateProtectionValue('ocValue', data.current.toFixed(2) + ' A', isFault && data.protectionMessage.includes("Over Current"));
+                updateProtectionValue('ucValue', data.current.toFixed(2) + ' A', isFault && data.protectionMessage.includes("Dry Run"));
+                updateProtectionIndicator('ovLed', 'ovItem', isFault && data.protectionMessage.includes("Over Voltage"));
+                updateProtectionIndicator('uvLed', 'uvItem', isFault && data.protectionMessage.includes("Under Voltage"));
+                updateProtectionIndicator('ocLed', 'ocItem', isFault && data.protectionMessage.includes("Over Current"));
+                updateProtectionIndicator('ucLed', 'ucItem', isFault && data.protectionMessage.includes("Dry Run"));
+                
+                const protectionBox = document.getElementById('protection-box');
+                let displayMsg = data.protectionMessage;
+                if(data.bypassTimeLeft > 0 && data.relayState) {
+                    displayMsg = "Starting... " + data.bypassTimeLeft + "s left";
+                    protectionBox.className = 'protection-msg starting';
+                } else {
+                    protectionBox.className = 'protection-msg ' + (isFault ? 'alert' : 'normal');
+                }
+                protectionBox.textContent = displayMsg;
+
+                document.getElementById('autoBtn').style.backgroundColor = data.autoMode ? 'var(--primary-blue)' : 'var(--dark-gray)';
+                document.getElementById('manualBtn').style.backgroundColor = !data.autoMode ? 'var(--primary-blue)' : 'var(--dark-gray)';
+                document.getElementById('vcBypassBtn').style.backgroundColor = data.vcBypassMode ? 'var(--orange)' : 'var(--dark-gray)';
+                document.getElementById('autoVCBtn').style.backgroundColor = data.autoVCMode ? 'var(--green)' : 'var(--dark-gray)';
+                const sensorBtn = document.getElementById('sensorTypeBtn');  
+                sensorBtn.textContent = data.useFloatSwitch ? 'Sensor: Float Switch' : 'Sensor: Wire Sensor';
+                sensorBtn.style.backgroundColor = data.useFloatSwitch ? 'var(--orange)' : 'var(--dark-gray)';
+               
+                // જ્યારે યુઝર ઇનપુટ બોક્સમાં ટાઈપ કરતો હોય ત્યારે લાઈવ રીફ્રેશ ડેટા બોક્સમાં લખેલા આંકડા ભૂંસી ન નાખે તેનું લોજિક:
+                if (document.activeElement !== document.getElementById('price') && data.unitPrice !== undefined) {
+                    document.getElementById('price').value = data.unitPrice;
+                }
+                if (document.activeElement !== document.getElementById('uc') && (data.uct !== undefined || data.underCurrentThreshold !== undefined)) {
+                    document.getElementById('uc').value = (data.uct !== undefined) ? data.uct : data.underCurrentThreshold;
+                }
+                if (document.activeElement !== document.getElementById('oc') && (data.oct !== undefined || data.overCurrentThreshold !== undefined)) {
+                    document.getElementById('oc').value = (data.oct !== undefined) ? data.oct : data.overCurrentThreshold;
+                }
+                if (document.activeElement !== document.getElementById('ov') && (data.ovt !== undefined || data.overVoltageThreshold !== undefined)) {
+                    document.getElementById('ov').value = (data.ovt !== undefined) ? data.ovt : data.overVoltageThreshold;
+                }
+                if (document.activeElement !== document.getElementById('uv') && (data.uvt !== undefined || data.underVoltageThreshold !== undefined)) {
+                    document.getElementById('uv').value = (data.uvt !== undefined) ? data.uvt : data.underVoltageThreshold;
+                }
+                if (document.activeElement !== document.getElementById('vcal') && data.vcal !== undefined) {
+                    document.getElementById('vcal').value = data.vcal;
+                }
+                if (document.activeElement !== document.getElementById('ccal') && data.ccal !== undefined) {
+                    document.getElementById('ccal').value = data.ccal;
+                }
+                if (document.activeElement !== document.getElementById('relayNameInput') && data.r_name) {
+                    document.getElementById('relayNameInput').value = data.r_name;
+                }
+                document.getElementById('ipAddress').textContent = data.ipAddress;
+                document.body.style.backgroundImage = `linear-gradient(to top, var(--primary-blue) ${data.tankLevel}%, var(--light-blue) ${data.tankLevel}%)`;
+                checkProtectionAlerts(data);  
+                // ૧૫ સેકન્ડ ટાઈમઆઉટ આધારિત ૧૦૦% સાચું Online/Offline ચેકિંગ
+                let isDevOnline = false;
+                if (data.last_seen && typeof data.last_seen === 'number') {
+                    if (data.last_seen > 1000000000000) {
+                        // Firebase Server Timestamp: જો ૧૫ સેકન્ડની અંદર ડેટા આવ્યો હોય તો જ ONLINE
+                        isDevOnline = (Math.abs(Date.now() - data.last_seen) < 15000);
+                    } else {
+                        // જૂનો millis() ફોલબેક
+                        isDevOnline = (data.ipAddress && data.ipAddress !== "Disconnected" && data.ipAddress !== "0.0.0.0");
+                    }
+                } else {
+                    isDevOnline = (data.ipAddress && data.ipAddress !== "Disconnected" && data.ipAddress !== "0.0.0.0");
+                }
+
+                const currentStatusMap = {};
+                currentStatusMap[activeSerialKey] = {
+                    online: isDevOnline,
+                    motor: data.relayState,
+                    ip: isDevOnline ? data.ipAddress : "--"
+                };
+                renderSavedDevicesTable(currentStatusMap);
+
+                warrantyData.pdate = data.warranty_pdate;
+                warrantyData.edate = data.warranty_edate;
+                warrantyData.type = data.warranty_type;
+                warrantyData.hidden = data.warranty_hidden;
+                displayWarrantyOnMainPage();
+            });
+        }
+
+        function openUptimeReset() {
+            document.getElementById('warranty-overlay').style.display = 'flex';
+            document.getElementById('uptimePasswordInput').value = '';
+            document.getElementById('uptimePasswordCard').style.display = 'block';
+            document.getElementById('passwordCard').style.display = 'none';
+            document.getElementById('mainCard').style.display = 'none';
+        }
+
+        function displayWarrantyOnMainPage() {
+            const displayArea = document.getElementById('warranty-display-area');
+            if (!displayArea) return;
+            if (warrantyData.hidden || !warrantyData.pdate) {
+                displayArea.innerHTML = '';
+                displayArea.style.display = 'none';
+                return;
+            }
+            displayArea.style.display = 'block';
+            const ed = new Date(warrantyData.edate);
+            let daysLeft = Math.ceil((ed - new Date()) / (1000 * 60 * 60 * 24));
+            if (daysLeft < 0) daysLeft = 0;
+            let html = `<div class="w-card-header"><h4>${warrantyData.type} Details</h4></div>
+                <div class="w-card-body">
+                    <div class="info-row"><span class="info-label">Purchase Date:</span><span class="info-value">${new Date(warrantyData.pdate).toDateString()}</span></div>
+                    <div class="info-row"><span class="info-label">Expiry Date:</span><span class="info-value">${ed.toDateString()}</span></div>
+                    <div class="info-row"><span class="info-label">Days Left:</span><span class="info-value ${daysLeft <= 0 ? 'expired-text' : ''}">${daysLeft}</span></div>
+                </div>`;
+            if (daysLeft <= 0) {
+                html += `<div class="w-card-footer"><p class="expired-banner">${warrantyData.type} Expired</p></div>`;
+            }
+            displayArea.innerHTML = html;
+        }
+        function openWarranty() {
+            if (!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            document.getElementById('warranty-overlay').style.display = 'flex';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordCard').style.display = 'block';
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('uptimePasswordCard').style.display = 'none';
+            document.getElementById('formCard').style.display = 'none';
+            document.getElementById('changePasswordCard').style.display = 'none';
+        }
+
+        function closeOverlays() {
+            document.getElementById('warranty-overlay').style.display = 'none';
+            currentPassword = null;
+        }
+
+        function showMainCard(data) {
+            document.getElementById('mainCard').style.display = 'block';
+            document.getElementById('toggleBtn').textContent = data.hidden ? 'Show on Main Page' : 'Hide from Main Page';
+            let html;
+            if (data.pdate) {
+                const pd = new Date(data.pdate);
+                const ed = new Date(data.edate);
+                let daysLeft = Math.ceil((ed - new Date()) / (1000 * 60 * 60 * 24));
+                if (daysLeft < 0) daysLeft = 0;
+                html = `<div class="card-header"><h3>${data.type} Details</h3></div>
+                    <div class="card-body">
+                        <div class="info-row"><span class="info-label">Purchase Date:</span><span class="info-value">${pd.toDateString()}</span></div>
+                        <div class="info-row"><span class="info-label">Expiry Date:</span><span class="info-value">${ed.toDateString()}</span></div>
+                        <div class="info-row"><span class="info-label">Days Left:</span><span class="info-value ${daysLeft <= 0 ? 'expired-text' : ''}">${daysLeft}</span></div>
+                    </div>
+                    ${daysLeft <= 0 ? `<div class="card-footer"><p class="expired-banner">${data.type} Expired</p></div>` : ''}`;
+            } else {
+                html = `<div class="card-header"><h3>No Warranty Data</h3></div><div class="card-body"><p style="text-align:center; color:#333;">Click 'Add/Edit Details' to set warranty information.</p></div>`;
+            }
+            document.getElementById("details").innerHTML = html;
+        }
+
+        function showAddEditForm() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('formCard').style.display = 'block';
+        }
+
+        function showChangePasswordForm(){
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('changePasswordCard').style.display = 'block';
+        }
+
+        function cancelForm() {
+            document.getElementById('formCard').style.display = 'none';
+            document.getElementById('changePasswordCard').style.display = 'none';
+            document.getElementById('mainCard').style.display = 'block';
+        }
+        async function checkPassword() {
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            const password = document.getElementById("passwordInput").value;
+            if (!password) { alert("Please enter a password."); return; }
+
+            const res = await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`);
+            const data = await res.json();
+            const correctPass = (data && data.w_pass) ? data.w_pass : "1234";
+
+            if (password === correctPass) {
+                currentPassword = password;
+                document.getElementById('passwordCard').style.display = 'none';
+                showMainCard({
+                    pdate: data.warranty_pdate || "",
+                    edate: data.warranty_edate || "",
+                    type: data.warranty_type || "Warranty",
+                    hidden: data.warranty_hidden || false
+                });
+            } else {
+                alert("Incorrect password!");
+            }
+        }
+
+        async function saveData() {
+            if (!currentPassword || !activeSerialKey) { alert("Session expired. Please re-enter serial."); closeOverlays(); return; }
+            const purDateStr = document.getElementById("purchaseDate").value;
+            const dur = parseInt(document.getElementById("duration").value);
+            if (!purDateStr || !dur || isNaN(dur)) { alert("Please fill all fields correctly."); return; }
+            
+            const date = new Date(purDateStr);
+            let expiry = new Date(date);
+            const durType = document.getElementById("durationType").value;
+            if (durType === "months") { expiry.setMonth(expiry.getMonth() + dur); } 
+            else { expiry.setFullYear(expiry.getFullYear() + dur); }
+
+            const wType = document.getElementById("warrantyType").value;  
+
+            // ૧. મેઈન નોડ પર લાઈવ અપડેટ
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    warranty_pdate: date.toString(),
+                    warranty_edate: expiry.toString(),
+                    warranty_type: wType
+                })
+            });
+
+            // ૨. ESP32 Flash Memory સેવિંગ માટે મોકલો (જેથી ESP32 તેને ભૂંસી ન નાખે)
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    w_pdate: date.toString(),
+                    w_edate: expiry.toString(),
+                    w_type: wType,
+                    has_update: true
+                })
+            });
+
+            alert("Warranty Data Saved to Cloud & ESP32!");
+            closeOverlays();
+            updateStatus();
+        }
+
+        async function changePassword() {
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            const oldPass = document.getElementById("oldPassword").value;
+            const newPass = document.getElementById("newPassword").value;
+            if (!oldPass || !newPass) { alert("Please fill both password fields."); return; }
+            if (newPass.length < 4) { alert("New password must be at least 4 characters."); return; }
+
+            const res = await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`);
+            const data = await res.json();
+            const correctPass = (data && data.w_pass) ? data.w_pass : "1234";
+
+            if (oldPass === correctPass) {
+                // ૧. મેઈન નોડ
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ w_pass: newPass })
+                });
+
+                // ૨. ESP32 Preferences માટે મોકલો
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ w_pass: newPass, has_update: true })
+                });
+
+                alert("Password updated successfully in Cloud & Device!");
+                closeOverlays();
+            } else {
+                alert("Incorrect Old Password!");
+            }
+        }
+
+        async function toggleMainPageVisibility() {     
+            if (!currentPassword || !activeSerialKey) { alert("Session expired."); closeOverlays(); return; }
+            warrantyData.hidden = !warrantyData.hidden;
+
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ warranty_hidden: warrantyData.hidden })
+            });
+
+            await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ w_hidden: warrantyData.hidden, has_update: true })
+            });
+
+            alert("Visibility setting updated!");
+            updateStatus();
+            closeOverlays();
+        }
+        
+        async function clearWarrantyData() {
+            if (!currentPassword || !activeSerialKey) { alert("Session expired."); closeOverlays(); return; }
+            if (confirm("Are you sure you want to delete all warranty data? This cannot be undone.")) {
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        warranty_pdate: "",
+                        warranty_edate: "",
+                        warranty_type: "Warranty"
+                    })
+                });
+
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_settings.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        w_pdate: "",
+                        w_edate: "",
+                        w_type: "Warranty",
+                        has_update: true
+                    })
+                });
+
+                alert("Warranty data cleared!");
+                updateStatus();
+                closeOverlays();
+            }
+        } 
+        function updateProtectionValue(id, val, trig) { const el = document.getElementById(id); el.textContent = val; el.classList.toggle('triggered', trig); }
+        function updateProtectionIndicator(ledId, itemId, isActive) { document.getElementById(ledId).className = `indicator ${isActive ? 'high' : 'low'}`; document.getElementById(itemId).classList.toggle('protection-active', isActive); }
+        function checkProtectionAlerts(data) { const isProt = data.protectionMessage.includes('FAULT'); if (isProt && lastAlertState !== data.protectionMessage) { document.getElementById('alertMessage').textContent = data.protectionMessage; document.getElementById('fullPageAlert').style.display = 'flex'; } lastAlertState = isProt ? data.protectionMessage : null; }
+        function toggleAutoRefresh() { const chk = document.getElementById('autoRefreshCheckbox'); if (chk.checked) { refreshIntervalId = setInterval(updateStatus, 3000); } else { clearInterval(refreshIntervalId); } localStorage.setItem('autoRefresh', chk.checked); }
+        // 🎙️ Voice Assistant - Speech Recognition Logic (ગુજરાતી, હિન્દી અને અંગ્રેજી મલ્ટિપલ સપોર્ટ)
+        function startVoiceAssistant() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert("તમારા બ્રાઉઝરમાં Voice Recognition સપોર્ટ નથી. કૃપા કરીને Google Chrome વાપરો.");
+                return;
+            }
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRec();
+            
+            const selectedLang = document.getElementById('voiceLangSelect') ? document.getElementById('voiceLangSelect').value : 'gu-IN';
+            recognition.lang = selectedLang;
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const vSpokenBox = document.getElementById('voiceSpokenBox');
+            const vSpokenText = document.getElementById('voiceSpokenText');
+            const vSpokenLabel = document.getElementById('voiceSpokenLabel');
+            const vStatus = document.getElementById('voiceStatusMsg');
+
+            // પસંદ કરેલી ભાષા મુજબ લેબલ સેટ કરવું
+            if (selectedLang === 'hi-IN') vSpokenLabel.textContent = "🗣️ आपने बोला:";
+            else if (selectedLang === 'en-IN') vSpokenLabel.textContent = "🗣️ You said:";
+            else vSpokenLabel.textContent = "🗣️ તમે બોલ્યા:";
+
+            vSpokenBox.style.display = 'block';
+            vSpokenText.textContent = "... (સાંભળી રહ્યું છે)...";
+
+            vStatus.style.display = 'block';
+            vStatus.style.backgroundColor = '#eef5ff';
+            vStatus.style.color = '#0056b3';
+            
+            let tip = "🎙️ સાંભળી રહ્યું છે... બોલો (દા.ત. 'Motor ON', 'Pump OFF', 'Auto Mode', 'Manual Mode')...";
+            if(selectedLang === 'hi-IN') tip = "🎙️ सुन रहा हूँ... बोलिए (उदा. 'मोटर चालू', 'पंप बंद', 'ऑटो मोड', 'मैनुअल मोड')...";
+            if(selectedLang === 'en-IN') tip = "🎙️ Listening... Speak (e.g. 'Motor ON', 'Pump OFF', 'Auto Mode', 'Manual Mode')...";
+            vStatus.textContent = tip;
+
+            recognition.onresult = function(event) {
+                const rawTranscript = event.results[0][0].transcript.trim();
+                // જે બોલ્યા તે અક્ષરો અહીં તે જ ભાષામાં ટાઈપ થઈ જશે
+                vSpokenText.textContent = `"${rawTranscript}"`;
+                handleVoiceCommand(rawTranscript.toLowerCase(), rawTranscript, selectedLang);
+            };
+
+            recognition.onerror = function() {
+                vSpokenText.textContent = "--";
+                vStatus.style.backgroundColor = '#f8d7da';
+                vStatus.style.color = '#721c24';
+                vStatus.textContent = (selectedLang === 'hi-IN') ? "⚠️ आवाज पहचान में नहीं आई, कृपया फिर से बोलें." : (selectedLang === 'en-IN' ? "⚠️ Voice not recognized, please try again." : "⚠️ અવાજ ઓળખાયો નહીં, ફરી માઇક પર ક્લિક કરો.");
+            };
+
+            recognition.start();
+        }
+
+        function handleVoiceCommand(text, originalText, lang) {
+            const vStatus = document.getElementById('voiceStatusMsg');
+            const rNameEl = document.getElementById('relayNameInput');
+            const customName = (rNameEl && rNameEl.value) ? rNameEl.value.trim().toLowerCase() : "pump";
+            const isAutoMode = document.getElementById('mode').textContent.trim().toLowerCase() === 'auto';
+
+            // ૧. AUTO MODE કમાન્ડ્સ
+            if (text.includes("auto") || text.includes("ઓટો") || text.includes("ऑटो")) {
+                setMode(1);
+                vStatus.style.backgroundColor = "#d4edda";
+                vStatus.style.color = "#155724";
+                vStatus.textContent = (lang === 'hi-IN') ? "✅ मैच हुआ: मोड AUTO हो गया!" : (lang === 'en-IN' ? "✅ Matched: Mode set to AUTO!" : "✅ મેચ થયું: મોડ AUTO થઈ ગયો!");
+                speakVoice(lang === 'hi-IN' ? "ऑटो मोड चालू" : (lang === 'en-IN' ? "Auto Mode Activated" : "ઓટો મોડ થઈ ગયો"));
+                return;
+            }
+
+            // ૨. MANUAL MODE કમાન્ડ્સ
+            if (text.includes("manual") || text.includes("મેન્યુઅલ") || text.includes("મેન્યુલ") || text.includes("मैनुअल") || text.includes("मैन्युअल")) {
+                setMode(0);
+                vStatus.style.backgroundColor = "#d4edda";
+                vStatus.style.color = "#155724";
+                vStatus.textContent = (lang === 'hi-IN') ? "✅ मैच हुआ: मोड MANUAL हो गया!" : (lang === 'en-IN' ? "✅ Matched: Mode set to MANUAL!" : "✅ મેચ થયું: મોડ MANUAL થઈ ગયો!");
+                speakVoice(lang === 'hi-IN' ? "मैनुअल मोड चालू" : (lang === 'en-IN' ? "Manual Mode Activated" : "મેન્યુઅલ મોડ થઈ ગયો"));
+                return;
+            }
+
+            // ૩. મોટર / પંપ કમાન્ડ શબ્દો ચેક કરવા
+            const isPumpWord = text.includes("motor") || text.includes("pump") || text.includes("મોટર") || text.includes("પંપ") || text.includes("पाणी") || text.includes("પાણી") || text.includes("मोटर") || text.includes("पंप") || (customName && text.includes(customName));
+            
+            const isTurnOn = text.includes("on") || text.includes("chalu") || text.includes("ચાલુ") || text.includes("चालू") || text.includes("start") || text.includes("સ્ટાર્ટ") || text.includes("स्टार्ट");
+            const isTurnOff = text.includes("off") || text.includes("bandh") || text.includes("band") || text.includes("બંધ") || text.includes("बंद") || text.includes("stop") || text.includes("સ્ટોપ") || text.includes("स्टॉप");
+
+            // મોટર ચાલુ કરવાનો કમાન્ડ
+            if (isTurnOn && (isPumpWord || text.includes("on") || text.includes("ચાલુ") || text.includes("चालू"))) {
+                if (isAutoMode) {
+                    vStatus.style.backgroundColor = "#fff3cd";
+                    vStatus.style.color = "#856404";
+                    vStatus.textContent = (lang === 'hi-IN') ? "⚠️ सिस्टम AUTO मोड में है! मोटर चालू करने के लिए पहले 'Manual Mode' बोलिए." : (lang === 'en-IN' ? "⚠️ System is in AUTO mode! Switch to 'Manual Mode' first." : "⚠️ સિસ્ટમ AUTO મોડમાં છે! મોટર ચાલુ કરવા માટે પહેલા 'Manual Mode' બોલો.");
+                    speakVoice(lang === 'hi-IN' ? "पहले मैनुअल मोड करें" : "Pehla Manual Mode Karo");
+                    return;
+                }
+                controlRelay(1);
+                vStatus.style.backgroundColor = "#d4edda";
+                vStatus.style.color = "#155724";
+                vStatus.textContent = (lang === 'hi-IN') ? `✅ मैच हुआ: ${customName.toUpperCase()} / MOTOR चालू हो गई!` : (lang === 'en-IN' ? `✅ Matched: ${customName.toUpperCase()} / MOTOR Turned ON!` : `✅ મેચ થયું: ${customName.toUpperCase()} / MOTOR ON થઈ ગઈ!`);
+                speakVoice(lang === 'hi-IN' ? "मोटर चालू हो गई" : (lang === 'en-IN' ? "Motor Turned On" : "મોટર ચાલુ થઈ ગઈ"));
+                return;
+            }
+
+            // મોટર બંધ કરવાનો કમાન્ડ
+            if (isTurnOff && (isPumpWord || text.includes("off") || text.includes("બંધ") || text.includes("बंद"))) {
+                if (isAutoMode) {
+                    vStatus.style.backgroundColor = "#fff3cd";
+                    vStatus.style.color = "#856404";
+                    vStatus.textContent = (lang === 'hi-IN') ? "⚠️ सिस्टम AUTO मोड में है! मोटर बंद करने के लिए पहले 'Manual Mode' बोलिए." : (lang === 'en-IN' ? "⚠️ System is in AUTO mode! Switch to 'Manual Mode' first." : "⚠️ સિસ્ટમ AUTO મોડમાં છે! મોટર બંધ કરવા માટે પહેલા 'Manual Mode' બોલો.");
+                    speakVoice(lang === 'hi-IN' ? "पहले मैनुअल मोड करें" : "Pehla Manual Mode Karo");
+                    return;
+                }
+                controlRelay(0);
+                vStatus.style.backgroundColor = "#f8d7da";
+                vStatus.style.color = "#721c24";
+                vStatus.textContent = (lang === 'hi-IN') ? `🛑 मैच हुआ: ${customName.toUpperCase()} / MOTOR बंद हो गई!` : (lang === 'en-IN' ? `🛑 Matched: ${customName.toUpperCase()} / MOTOR Turned OFF!` : `🛑 મેચ થયું: ${customName.toUpperCase()} / MOTOR OFF થઈ ગઈ!`);
+                speakVoice(lang === 'hi-IN' ? "मोटर बंद हो गई" : (lang === 'en-IN' ? "Motor Turned Off" : "મોટર બંધ થઈ ગઈ"));
+                return;
+            }
+
+            // ❌ જો બોલેલો શબ્દ મેચ ન થાય (ખોટું બોલ્યા હોય) ત્યારે
+            vStatus.style.backgroundColor = "#f8d7da";
+            vStatus.style.color = "#721c24";
+            if (lang === 'hi-IN') {
+                vStatus.textContent = `❌ गलत बोला है! (कमांड मैच नहीं हुआ: "${originalText}"). बोलिए: 'मोटर चालू', 'मोटर बंद', 'ऑटो मोड' या 'मैनुअल मोड'`;
+                speakVoice("गलत कमांड बोला है");
+            } else if (lang === 'en-IN') {
+                vStatus.textContent = `❌ Incorrect command! (Did not match: "${originalText}"). Speak: 'Motor ON', 'Motor OFF', 'Auto Mode' or 'Manual Mode'`;
+                speakVoice("Wrong command");
+            } else {
+                vStatus.textContent = `❌ ખોટું બોલ્યા છો! (શબ્દ મેચ થયો નથી: "${originalText}"). બોલો: 'મોટર ચાલુ', 'મોટર બંધ', 'ઓટો મોડ' કે 'મેન્યુઅલ મોડ'`;
+                speakVoice("ખોટું બોલ્યા છો");
+            }
+        }
+
+        function speakVoice(text) {
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(text);
+                window.speechSynthesis.speak(u);
+            }
+        }
+        function setMode(mode) {
+            if (!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "set_mode": mode })
+            }).then(() => {
+                document.getElementById('autoBtn').style.backgroundColor = (mode === 1) ? 'var(--primary-blue)' : 'var(--dark-gray)';
+                document.getElementById('manualBtn').style.backgroundColor = (mode === 0) ? 'var(--primary-blue)' : 'var(--dark-gray)';
+                document.getElementById('mode').textContent = (mode === 1) ? 'Auto' : 'Manual';
+            });
+        }
+
+        function controlRelay(state) {
+            if (!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "set_pump": state })
+            }).then(() => {
+                document.getElementById('pumpStatus').textContent = state ? 'ON' : 'OFF';
+            });
+        }
+
+        function setSensorType() { 
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "toggle_sensor": 1 })
+            });
+        }  
+
+        function setVCBypass() { 
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "toggle_vcbypass": 1 })
+            });
+        }
+
+        function setAutoVC() { 
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "toggle_autovc": 1 })
+            });
+        }
+
+        async function submitUptimeReset() {
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            const pass = document.getElementById('uptimePasswordInput').value;
+            if (pass === "12345678") {
+                await fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "reset_uptime": 1 })
+                });
+                alert("Uptime Reset Command Sent to Cloud!");
+                closeOverlays();
+            } else {
+                alert("Failed to reset uptime: Incorrect Password.");
+            }
+        }
+
+        function resetEnergyCost() { 
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            if(confirm("Are you sure?")) { 
+                fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "reset_energy": 1 })
+                }).then(() => alert("Energy Reset Command Sent!")); 
+            } 
+        }
+
+        function restartSystem() { 
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            if(confirm("Restart System?")) {
+                fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "restart": 1 })
+                }).then(() => alert("Restart Command Sent!"));
+            } 
+        }
+
+        function triggerQRReset() {
+            if(!activeSerialKey) { alert("પહેલા Serial Number દાખલ કરો!"); return; }
+            if(confirm("Are you sure? This will CLEAR ALL WiFi & SETTINGS.")) {
+                fetch(`${FIREBASE_BASE_URL}/devices/${activeSerialKey}/cloud_cmd.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "prov_reset": 1 })
+                }).then(() => alert("QR Reset Command Sent!"));
+            } 
+        }
+
+        // 🛡️ FIREBASE DATA SAVER: સ્ક્રીન OFF કે પેજ બેકગ્રાઉન્ડમાં જાય ત્યારે ડેટા ડાઉનલોડ ૧૦૦% બંધ રાખવાનું લોજિક
+    function stopDataDownload() {
+        if (refreshIntervalId) {
+            clearInterval(refreshIntervalId);
+            refreshIntervalId = null;
+            console.log("🛑 Screen OFF / Page Background: Firebase Data Download PAUSED!");
+        }
+    }
+
+    function resumeDataDownload() {
+        // ફક્ત ત્યારે જ ચાલુ થશે જ્યારે સ્ક્રીન ON હોય, પેજ ખુલ્લું હોય અને ડિવાઇસ કનેક્ટ હોય
+        if (!refreshIntervalId && activeSerialKey && !document.hidden) {
+            const chk = document.getElementById('autoRefreshCheckbox');
+            if (!chk || chk.checked) {
+                updateStatus(); // સ્ક્રીન ચાલુ થતાં જ તરત એક વાર લાઈવ ડેટા લઈ લેશે
+                refreshIntervalId = setInterval(updateStatus, 3000);
+                console.log("🟢 Screen ON / Page Active: Firebase Data Download RESUMED!");
+            }
+        }
+    }
+
+    // ૧. મોબાઈલ સ્ક્રીન OFF/Lock થાય અથવા બીજી એપ/ટેબ ખુલે ત્યારે તરત ડેટા ડાઉનલોડ બંધ કરો
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopDataDownload();
+        } else {
+            resumeDataDownload();
+        }
+    });
+
+    // ૨. બ્રાઉઝર બેકગ્રાઉન્ડ કે પેજ હાઇડ ઇવેન્ટ
+    window.addEventListener('pagehide', stopDataDownload);
+    window.addEventListener('pageshow', resumeDataDownload);
+
+    // ૩. ઓટો-રીફ્રેશ સ્વિચ કંટ્રોલ (Data Saver લિંક્ડ)
+    function toggleAutoRefresh() { 
+        const chk = document.getElementById('autoRefreshCheckbox'); 
+        if (chk.checked) { 
+            resumeDataDownload();
+        } else { 
+            stopDataDownload();
+        } 
+        localStorage.setItem('autoRefresh', chk.checked); 
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { 
+        // જો કસ્ટમર ડાયરેક્ટ લિંકથી આવે (દા.ત. site.github.io/?id=XYZ-A1B2C3D4E5F6)
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryId = urlParams.get('id');
+        if (queryId) {
+            activeSerialKey = queryId.trim().toUpperCase();
+            localStorage.setItem("shakti_customer_serial", activeSerialKey);
+        }
+
+        if (activeSerialKey) {
+            document.getElementById('inputSerialKey').value = activeSerialKey;
+            if (activeDeviceName) document.getElementById('inputDeviceName').value = activeDeviceName;
+            if (activeDevicePass) document.getElementById('inputDevicePassword').value = activeDevicePass;
+            
+            // જો સ્ક્રીન ચાલુ હોય તો જ ડાઉનલોડ શરૂ થશે, સ્ક્રીન બંધ હોય તો ડેટા ડાઉનલોડ નહીં થાય
+            if (!document.hidden) {
+                updateStatus(true);
+                refreshIntervalId = setInterval(updateStatus, 3000);
+            }
+            renderSavedDevicesTable();
+        } else {
+            resetPlaceholders();
+        }
+        document.getElementById('autoRefreshCheckbox').checked = true;
+    }); 
+        
+    </script>
+</body>
+</html>
